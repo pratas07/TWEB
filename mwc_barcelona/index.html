@@ -511,6 +511,102 @@
         </div>
     </section>
 
+
+        <!-- ================= SECÇÃO DE BILHETES ================= -->
+    <section class="section-bilhetes">
+        <div class="container-bilhetes">
+            <h2>Comprar Bilhetes</h2>
+            
+            <!-- FORMULÁRIO DE COMPRA -->
+            <form id="form-bilhetes">
+                
+                <div class="campo-form">
+                    <label for="tipo-bilhete">Tipo de bilhete:</label>
+                    <select id="tipo-bilhete">
+                        <option value="Geral">Geral</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+
+                <div class="campo-form">
+                    <label for="num-bilhetes">Número de bilhetes (1 a 6):</label>
+                    <input type="number" id="num-bilhetes" min="1" max="6" value="1" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="data-inicio">Data de início:</label>
+                    <input type="date" id="data-inicio" min="2027-03-15" max="2027-03-21" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="data-fim">Data de fim:</label>
+                    <input type="date" id="data-fim" min="2027-03-15" max="2027-03-21" required>
+                </div>
+
+                <div class="campo-form checkbox-form">
+                    <label>
+                        <input type="checkbox" id="incluir-workshop"> Incluir workshop (+25€/bilhete)
+                    </label>
+                </div>
+
+                <!-- Botão que aciona o JavaScript -->
+                <button type="button" id="btn-calcular" class="botao-azul">Calcular preço</button>
+            </form>
+
+            <!-- Área de Erros (Substitui o alert) -->
+            <p id="erro-form" style="display: none;"></p>
+
+            <!-- ÁREA DE RESULTADOS (Ocultos inicialmente) -->
+            <div id="resultados" style="display: none;">
+                
+                <h3>Programa</h3>
+                <ul id="lista-programa"></ul>
+
+                <h3>Bilhetes</h3>
+                <p id="lista-bilhetes"></p>
+
+                <h3>Preço Total</h3>
+                <p id="preco-total">
+                    <span id="valor-total"></span> 
+                    <button type="button" id="btn-detalhes">(ver detalhes)</button>
+                </p>
+                
+                <!-- Caixa de detalhes escondida -->
+                <div id="detalhes-preco" style="display: none;"></div>
+
+                <!-- Botões de Ação -->
+                <div id="acoes">
+                    <button type="button" id="btn-confirmar" class="botao-azul">Confirmar</button>
+                    <button type="button" id="btn-cancelar" class="botao-rosa">Cancelar</button>
+                </div>
+
+                <!-- Formulário Final do Comprador (Inicialmente Oculto) -->
+                <div id="form-comprador" style="display: none;">
+                    <h3>Dados do Comprador</h3>
+                    
+                    <div class="campo-form">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome">
+                    </div>
+                    
+                    <div class="campo-form">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email">
+                    </div>
+                    
+                    <!-- Erro do comprador (substitui o alert) -->
+                    <p id="erro-comprador" style="display: none;"></p>
+                    
+                    <button type="button" id="btn-finalizar" class="botao-azul">Finalizar Compra</button>
+                </div>
+
+                <!-- Mensagem de Sucesso -->
+                <p id="mensagem-sucesso" style="display: none;"></p>
+
+            </div>
+        </div>
+    </section>
+
     <!-- ================= 13. FOOTER ================= -->
     <footer class="main-footer">
         <div class="footer-content">
