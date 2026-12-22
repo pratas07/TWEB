@@ -1740,3 +1740,71 @@
     .card-speaker { flex-basis: 100%; }
     .card-speaker img { height: auto; aspect-ratio: 1; }
 }
+
+
+/* ===== ESPAÇAMENTO DO INÍCIO ===== */
+.hero-background { min-height: auto; }  /* já não ocupa o ecrã todo */
+.top-bar { padding: 12px 40px 0; }
+.main-header { padding-top: 16px; padding-bottom: 16px; }
+.hero-content { padding-top: 40px; padding-bottom: 56px; }
+.hero-content h1 { margin-bottom: 20px; }
+.hero-data { margin: 24px 0; }
+
+@media (max-width: 768px) {
+    .hero-content { padding-top: 16px; padding-bottom: 40px; }
+    .hero-content p { font-size: 16px; margin-bottom: 14px; }
+}
+
+
+/* ===== INÍCIO NO COMPUTADOR (proporções do site original) ===== */
+@media (min-width: 1101px) {
+    /* margem lateral que centra tudo numa largura máxima de 1060px */
+    .top-bar { padding: 8px max(20px, calc((100% - 1060px) / 2)) 0; }
+    .main-header { padding: 10px max(20px, calc((100% - 1060px) / 2)); }
+
+    .navegacao-principal { gap: 22px; }
+    .menu-links { gap: 22px; margin: 0; }
+    .menu-links a { font-size: 12px; }
+    .logo-mwc img { height: 38px; }
+    .logos-secundarios img { max-height: 40px; }
+
+    .hero-content {
+        max-width: none;
+        padding: 32px max(20px, calc((100% - 1060px) / 2)) 44px;
+    }
+    .hero-content h1 { font-size: 44px; margin-bottom: 18px; }
+    .hero-content p { font-size: 15px; max-width: 540px; margin-bottom: 12px; }
+    .hero-data { margin: 20px 0; font-size: 15px; }
+    .hero-data p { margin-bottom: 2px; }
+}
+
+
+/* ===== LUPA BRANCA (desenhada só com CSS) ===== */
+.top-links li:first-child a {
+    display: block;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    font-size: 0;            /* esconde o emoji */
+}
+.top-links li:first-child a::before {   /* o círculo */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: 11px;
+    height: 11px;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+.top-links li:first-child a::after {    /* o cabo */
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 8px;
+    width: 6px;
+    height: 2px;
+    background-color: white;
+    transform: rotate(45deg);
+}
