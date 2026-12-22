@@ -259,3 +259,21 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 });
+
+// ==========================================
+// SETAS DO CARROSSEL DOS SPEAKERS
+// ==========================================
+document.addEventListener("DOMContentLoaded", function() {
+    const track = document.getElementById("speakers-track");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+
+    // Anda um cartão de cada vez (largura do cartão + espaço de 20px)
+    function andar(direcao) {
+        const largura = track.querySelector(".card-speaker").offsetWidth + 20;
+        track.scrollBy({ left: direcao * largura, behavior: "smooth" });
+    }
+
+    btnPrev.addEventListener("click", function() { andar(-1); });
+    btnNext.addEventListener("click", function() { andar(1); });
+});

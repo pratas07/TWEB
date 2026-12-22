@@ -1680,3 +1680,63 @@
 @media (max-width: 480px) {
     .grid-temas { grid-template-columns: 1fr; }
 }
+
+/* =================================================================
+   CORREÇÕES PARA TELEMÓVEL (tem de ficar no fim do ficheiro)
+   ================================================================= */
+
+/* Entre tablet e portátil: sem margens fixas grandes */
+@media (max-width: 1200px) {
+    .section-turn-conversations .container { gap: 40px; }
+    .section-turn-conversations .container .texto { margin-left: 0; flex: 1; }
+    .section-turn-conversations .container .imagem { flex: 1; min-width: 0; }
+    .section-turn-conversations .imagem img { margin-right: 0; width: 100%; height: auto; }
+}
+
+@media (max-width: 768px) {
+    .main-header { padding: 20px; }
+
+    .section-turn-conversations { padding: 40px 0; }
+    .section-turn-conversations .container { padding: 0 20px; gap: 0; }
+    .section-turn-conversations .container .imagem { width: 100%; }
+
+    .section-connect-health .container { padding: 0 20px; gap: 30px; }
+
+    /* O campo do email pode encolher para o botão caber */
+    .form-newsletter input { min-width: 0; }
+
+    .video-overlay { position: static; padding: 20px; }
+
+    /* Números: duas colunas que cabem sempre no ecrã */
+    .grid-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card-numero { padding: 24px 10px; }
+    .card-numero h3 { font-size: 32px; }
+    .card-numero p { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 480px) {
+    .container-bilhetes { padding: 25px 20px; }
+    .form-newsletter { flex-direction: column; gap: 4px; }
+    .botoes-app { flex-wrap: wrap; }
+}
+
+
+/* ===== CARROSSEL DOS SPEAKERS ===== */
+.carrossel-speakers {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-top: 5px;
+}
+.card-speaker { scroll-snap-align: start; }
+
+@media (max-width: 1024px) {
+    .card-speaker { flex-basis: calc(33.333% - 14px); min-width: 0; }
+}
+@media (max-width: 768px) {
+    .card-speaker { flex-basis: calc(50% - 10px); }
+}
+@media (max-width: 480px) {
+    .card-speaker { flex-basis: 100%; }
+    .card-speaker img { height: auto; aspect-ratio: 1; }
+}
